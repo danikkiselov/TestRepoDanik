@@ -1,2 +1,4 @@
 # Runtime data from the day-trader skills (plans, alerts, portfolio, config)
 trader/
+__pycache__/
+*.pyc
