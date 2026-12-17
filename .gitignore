@@ -2,3 +2,4 @@
 trader/
 __pycache__/
 *.pyc
+.playwright-mcp/
