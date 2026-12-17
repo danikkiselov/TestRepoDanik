@@ -424,6 +424,8 @@ def cmd_cancel(a, c, cfg):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--config", default="trader/config.json")
+    ap.add_argument("--env", choices=["demo", "live"],
+                    help="read-only commands only: look at this account without changing the config")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def files(p):
@@ -454,7 +456,14 @@ def main(argv=None):
     a = ap.parse_args(argv)
     try:
         cfg = read_json(a.config, {}) or {}
-        c = Client(environment(cfg))
+        env = environment(cfg)
+        if a.env and a.env != env:
+            if a.cmd not in ("account", "positions", "orders", "history", "find"):
+                raise T212Error("--env works with read-only commands only; orders follow t212_env in the config")
+            if getattr(a, "write", False):
+                raise T212Error("--env with --write is refused: trader/portfolio.json follows the config's account")
+            env = a.env
+        c = Client(env)
         {"account": cmd_account, "positions": cmd_positions, "orders": cmd_orders, "history": cmd_history,
          "find": cmd_find, "preview": cmd_preview, "place": cmd_place, "protect": cmd_protect,
          "cancel": cmd_cancel}[a.cmd](a, c, cfg)

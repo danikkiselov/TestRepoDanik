@@ -37,6 +37,7 @@ python3 "${CLAUDE_SKILL_DIR}/t212.py" preview --index 1       # what order 1 wou
 python3 "${CLAUDE_SKILL_DIR}/t212.py" place --index 1         # send the entry (gated)
 python3 "${CLAUDE_SKILL_DIR}/t212.py" protect --index 1       # send the stop-loss after the fill
 python3 "${CLAUDE_SKILL_DIR}/t212.py" cancel --id 123456      # cancel a pending order
+python3 "${CLAUDE_SKILL_DIR}/t212.py" --env live account      # peek at the other account, read-only
 ```
 
 ## Setup (once)
